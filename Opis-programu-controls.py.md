@@ -123,23 +123,23 @@ if __name__ == '__main__':
 Opis kodu:
 
 Na początku pobieramy biblioteki potrzebne do działania. Biblioteka curtsies służy do pobierania informacji o wciśniętym klawiszu na klawiaturze. geometry_msgs.msg import Twist to pobranie typu wiadomości jaką będzie publikować węzeł.
-`
-import rclpy
-from rclpy.node import Node
-from geometry_msgs.msg import Twist
-from curtsies import Input
-`
+
+`import rclpy`
+`from rclpy.node import Node`
+`from geometry_msgs.msg import Twist`
+`from curtsies import Input`
+
 Następnie tworzymy klasę która dziedziczy po Node.
-`
-class VelocityPub(Node):
-`
+
+`class VelocityPub(Node):`
+
 W inicjatorze tworzymy pubishera który będzie publikować wiadomości typu Twist na temat '/turtle1/cmd_vel'. Wartość ostatnia (10) jest ustawieniem queue size. Wartość ta ogranicza liczbę wiadomości w kolejce, jeśli subskrybent nie otrzymuje ich wystarczająco szybko.
-`
-    def __init__(self):
-        # creating node with publisher
-        super().__init__('velocityNode')
-        self.publisher_ = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)
-`
+
+`    def __init__(self):`
+        `# creating node with publisher`
+        `super().__init__('velocityNode')`
+        `self.publisher_ = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)`
+
 Następnie za pomocą metody declare_parameter ustawiamy parametry węzła. W tym przypadku parametrami są klawisze które odpowiadają za sterowanie.
 `
         # setting up parameters and variables
