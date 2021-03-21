@@ -106,7 +106,6 @@ class VelocityPub(Node):
         self.publisher_.publish(self.msg)
         self.i += 1
 
-
 def main():
     rclpy.init()
     velocity_pub = VelocityPub()
@@ -117,7 +116,6 @@ def main():
     # when the garbage collector destroys the node object)
     velocity_pub.destroy_node()
     rclpy.shutdown()
-
 
 if __name__ == '__main__':
     main()
