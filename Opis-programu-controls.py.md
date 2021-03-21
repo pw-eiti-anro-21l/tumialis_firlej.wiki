@@ -123,6 +123,7 @@ if __name__ == '__main__':
 Opis kodu:
 
 Na początku pobieramy biblioteki potrzebne do działania. Biblioteka curtsies służy do pobierania informacji o wciśniętym klawiszu na klawiaturze. geometry_msgs.msg import Twist to pobranie typu wiadomości jaką będzie publikować węzeł.
+#
 import rclpy
 from rclpy.node import Node
 from geometry_msgs.msg import Twist
@@ -132,12 +133,14 @@ Następnie tworzymy klasę która dziedziczy po Node.
 class VelocityPub(Node):
 
 W inicjatorze tworzymy pubishera który będzie publikować wiadomości typu Twist na temat '/turtle1/cmd_vel'. Wartość ostatnia (10) jest ustawieniem queue size. Wartość ta ogranicza liczbę wiadomości w kolejce, jeśli subskrybent nie otrzymuje ich wystarczająco szybko.
+    #
     def __init__(self):
         # creating node with publisher
         super().__init__('velocityNode')
         self.publisher_ = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)
 
 Następnie za pomocą metody declare_parameter ustawiamy parametry węzła. W tym przypadku parametrami są klawisze które odpowiadają za sterowanie.
+        #
         # setting up parameters and variables
         self.declare_parameter('goLeft', 'g')
         self.declare_parameter('goRight', 'j')
@@ -150,9 +153,11 @@ Następnie za pomocą metody declare_parameter ustawiamy parametry węzła. W ty
         self.exitKey = 'q'
 
 Ta linijka odpowiada za wyświetlenie wiadomości powitalnej.
+        #
         self.get_logger().info(self.welcome_message())
 
 W tym miejscu inicjalizowany jest timer naszego węzła. Co 0.01 sekundy uruchamia on funkcję węzła velocity() która ustawia wartości prędkości żółwia.
+        #
         timer_period = 0.01  # seconds
         self.timer = self.create_timer(timer_period, self.velocity)
         self.i = 0
@@ -163,6 +168,7 @@ W tym miejscu inicjalizowany jest timer naszego węzła. Co 0.01 sekundy urucham
         self.velocity()
 
 Funkcja assign_params() ustawia wartości z parametrów na zmienne określające którymi klawiszami sterujemy.
+    #
     # assign parameters to variables
     def assign_params(self):
         self.goLeft = self.get_parameter('goLeft').get_parameter_value().string_value
@@ -171,6 +177,7 @@ Funkcja assign_params() ustawia wartości z parametrów na zmienne określające
         self.goDown = self.get_parameter('goDown').get_parameter_value().string_value
 
 Metoda keypress() zwraca nam wartość wciśniętego klawisza na klawiaturze. 
+    #
     def keypress(self):
         with Input(keynames='curses', sigint_event=False) as input_generator:
             try:
@@ -180,6 +187,7 @@ Metoda keypress() zwraca nam wartość wciśniętego klawisza na klawiaturze.
                 return self.exitKey
 
 Następna fukcja velocity() zmienia treść naszej wiadomości która jest publikowana na temacie. Na początku wywołujemy funkcje assign_params(), a następnie pobieramy wartość wciśniętego klawisza na klawiaturze.
+   #
    def velocity(self):
 
         self.assign_params()
@@ -188,11 +196,13 @@ Następna fukcja velocity() zmienia treść naszej wiadomości która jest publi
         key = self.keypress()
 
 Jeżeli jest to klawisz zapisany pod zmienna exitKey czyli klawisz 'q' to zamykamy działanie węzła.
+        #
         # exiting if exitKey pressed
         if key == self.exitKey:
             exit()
 
 Jeżeli wcisnęliśmy któryś z klawiszy sterujących wtedy, sprawdzamy jaki klawisz jest wciśnięty, a potem jest zmieniana wartość wiadomości, w zależności od wciśniętego klawisza.
+        #
         # angular velocity depending on pressed keys
         if key == self.goLeft:
             self.msg.linear.x = 0.0
@@ -205,6 +215,7 @@ Jeżeli wcisnęliśmy któryś z klawiszy sterujących wtedy, sprawdzamy jaki kl
             self.running_start = self.i
 
 Ten warunek zapewnia nas że nas żółw, po puszczeniu klawisza na klawiaturze, się zatrzyma.
+        #
         elif self.running_start + self.running_period < self.i:
             self.msg.angular.z = 0.0
 
@@ -223,11 +234,13 @@ Ten warunek zapewnia nas że nas żółw, po puszczeniu klawisza na klawiaturze,
             self.msg.linear.x = 0.0
 
 Za pomocą metody publish() publikujemy wiadomość na węźle. Po każdym wywołaniu funkcji zwiększamy iterator wywołań o jeden.
+        #
         # publishing velocity
         self.publisher_.publish(self.msg)
         self.i += 1
 
 Na koniec tworzymy funkcję main() programu w której inicjalizujemy działanie systemu ros oraz tworzymy wcześniej napisany węzeł i pozwalamy mu pracować.
+#
 def main():
     rclpy.init()
     velocity_pub = VelocityPub()
