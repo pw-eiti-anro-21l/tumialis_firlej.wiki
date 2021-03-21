@@ -136,9 +136,9 @@ Następnie tworzymy klasę która dziedziczy po Node.
 W inicjatorze tworzymy pubishera który będzie publikować wiadomości typu Twist na temat '/turtle1/cmd_vel'. Wartość ostatnia (10) jest ustawieniem queue size. Wartość ta ogranicza liczbę wiadomości w kolejce, jeśli subskrybent nie otrzymuje ich wystarczająco szybko.
 
 `    def __init__(self):`
-        `# creating node with publisher`
-        `super().__init__('velocityNode')`
-        `self.publisher_ = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)`
+`        # creating node with publisher`
+`        super().__init__('velocityNode')
+         self.publisher_ = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)`
 
 Następnie za pomocą metody declare_parameter ustawiamy parametry węzła. W tym przypadku parametrami są klawisze które odpowiadają za sterowanie.
 `
