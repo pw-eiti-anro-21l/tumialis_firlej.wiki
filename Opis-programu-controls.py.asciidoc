@@ -124,24 +124,24 @@ Opis kodu:
 
 Na początku pobieramy biblioteki potrzebne do działania. Biblioteka curtsies służy do pobierania informacji o wciśniętym klawiszu na klawiaturze. geometry_msgs.msg import Twist to pobranie typu wiadomości jaką będzie publikować węzeł.
 
-`import rclpy`
-`from rclpy.node import Node`
-`from geometry_msgs.msg import Twist`
-`from curtsies import Input`
+import rclpy
+from rclpy.node import Node
+from geometry_msgs.msg import Twist
+from curtsies import Input
 
 Następnie tworzymy klasę która dziedziczy po Node.
 
-`class VelocityPub(Node):`
+class VelocityPub(Node):
 
 W inicjatorze tworzymy pubishera który będzie publikować wiadomości typu Twist na temat '/turtle1/cmd_vel'. Wartość ostatnia (10) jest ustawieniem queue size. Wartość ta ogranicza liczbę wiadomości w kolejce, jeśli subskrybent nie otrzymuje ich wystarczająco szybko.
 
-`    def __init__(self):`
-`        # creating node with publisher`
-`        super().__init__('velocityNode')
-         self.publisher_ = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)`
+    def __init__(self):
+        # creating node with publisher
+        super().__init__('velocityNode')
+         self.publisher_ = self.create_publisher(Twist, '/turtle1/cmd_vel', 10)
 
 Następnie za pomocą metody declare_parameter ustawiamy parametry węzła. W tym przypadku parametrami są klawisze które odpowiadają za sterowanie.
-`
+
         # setting up parameters and variables
         self.declare_parameter('goLeft', 'g')
         self.declare_parameter('goRight', 'j')
@@ -152,13 +152,13 @@ Następnie za pomocą metody declare_parameter ustawiamy parametry węzła. W ty
         self.goUp = 'y'
         self.goDown = 'h'
         self.exitKey = 'q'
-`
+
 Ta linijka odpowiada za wyświetlenie wiadomości powitalnej.
-`
+
         self.get_logger().info(self.welcome_message())
-`
+
 W tym miejscu inicjalizowany jest timer naszego węzła. Co 0.01 sekundy uruchamia on funkcję węzła velocity() która ustawia wartości prędkości żółwia.
-`
+
         timer_period = 0.01  # seconds
         self.timer = self.create_timer(timer_period, self.velocity)
         self.i = 0
@@ -167,16 +167,16 @@ W tym miejscu inicjalizowany jest timer naszego węzła. Co 0.01 sekundy urucham
 
         self.msg = Twist()
         self.velocity()
-`
+
 Funkcja assign_params() ustawia wartości z parametrów na zmienne określające którymi klawiszami sterujemy.
-` 
+
     # assign parameters to variables
     def assign_params(self):
         self.goLeft = self.get_parameter('goLeft').get_parameter_value().string_value
         self.goRight = self.get_parameter('goRight').get_parameter_value().string_value
         self.goUp = self.get_parameter('goUp').get_parameter_value().string_value
         self.goDown = self.get_parameter('goDown').get_parameter_value().string_value
-`
+
 Metoda keypress() zwraca nam wartość wciśniętego klawisza na klawiaturze. 
 `
     def keypress(self):
