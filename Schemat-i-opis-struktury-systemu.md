@@ -1,0 +1,4 @@
+Schemat systemu jest zaprezentowany na poniższym grafie uzyskanym dzięki programowi rqt_graph:
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/e24fc23ea33ca03e6c839969900cdcf9ec7a7548/zadanie1/rosgraph.png)
+Węzeł velocityNode (który został utworzony za pomocą programu controls.py) jest publisherem na temat /turtle1/cmd_vel. Subskrybentem tego tematu jest węzeł turtlesim, czyli nasz żółwik.
+Na temat cmd_vel publikowane są wiadomości typu Twist, które składają się z dwóch wektorów o rozmiarze trzy. Wektory noszą nazwę linear i angular. Każdy z nich ma trzy zmienne x, y i z. Każda z tych zmiennych odpowiada w poszczególnych wektorach za prędkość liniową i kątową wzdłuż osi x, y lub z. Na podstawie tych zmiennych nasz żółwik wie jak się poruszać.
