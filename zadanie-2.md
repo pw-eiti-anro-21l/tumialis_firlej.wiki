@@ -34,10 +34,6 @@ W drugim podejściu, gdy stawy robota są _odblokowane_, należy wpisać polecen
 1. `ros2 launch zadanie2 manipulator_joint_rviz_launch.py`
 2. `ros2 launch zadanie2 manipulator_joint_state.launch.py`
 
-Uruchomią się w sumie trzy węzły:
-* węzeł `joint_state_publisher`, nadający na temat `joint_states`
-* węzeł `robot_state_publisher`, subskrybujący `joint_states`, publikujący na temat `tf`
-* wizualizator `Rviz2`, subskrybujący `tf` i wyświetlający odczytaną pozycję stawów robota
 
 ## Schemat struktury manipulatora ##
 Manipulator jest tworzony na podstawie `pliku manipulator.urdf.xacro.xml` lub `manipulator_fixed.urdf.xacro.xml`. Określają one relacje między trzema członami i bazą. Dane do pliku `.urdf.xacro.xml` pobiera z plików `macierzDH.yaml` i 'parametryURDF.yaml'. Plik manipulator.urdf.xacro.xml wygląda następująco:
@@ -125,22 +121,22 @@ Manipulator, po uruchomieniu plików launch (z wartościami plików `.yaml` taki
 Jak widać posiada cylindryczną bazę, dwa ramiona obrotowe (które w tej pozycji mają pokrywającą się oś x) oraz jedno ramię przesuwne.
 
 ## Schemat struktury systemu ##
-Plik launch `manipulator_fixed_robot_state.launch.py` uruchamiają dwa węzły:
-* robot_state_publisher, który tworzy wizualizacje robota na podstawie pliku urdf
+Plik launch `manipulator_fixed_robot_state.launch.py` uruchamia dwa węzły:
+* `robot_state_publisher`, który tworzy wizualizacje robota na podstawie pliku `urdf`
 * manipulator_rviz2, czyli uruchamianie rviz'a aby móc obserwować symulację
 
-Relację między nimi przedstawione dzięki rqt_graph wyglądają następująco:
+Relację między nimi przedstawione dzięki `rqt_graph` wyglądają następująco:
 ![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/fixed_robot_graph.jpg)
-Jak widać węzeł robot_state_publisher subskrybuje temat /joint_state oraz publikuje na temat /robot_description. Węzeł rviza subskrybuje temat /robot_description, i na podstawie danych z tego tematu tworzy wizualizacje.
+Jak widać węzeł `robot_state_publisher` subskrybuje `/joint_states` oraz publikuje na temat `/robot_description`. Węzeł rviza subskrybuje temat `/robot_description`, i na podstawie danych z tego tematu tworzy wizualizacje.
 
 Plik launch `manipulator_robot_state.launch.py` uruchamia trzy węzły:
-* joint_state_publisher, który jest tworzony w programie 'joint_state_publisher.py' i jest odpowiedzialny za ruch stawami manipulacyjnymi
-* robot_state_publisher, który tworzy wizualizacje robota na podstawie pliku urdf
-* manipulator_rviz2, czyli uruchamianie rviz'a aby móc obserwować symulację
+* `joint_state_publisher`, który jest tworzony w programie 'joint_state_publisher.py` i jest odpowiedzialny za ruch stawami manipulacyjnymi
+* `robot_state_publisher`, który tworzy wizualizacje robota na podstawie pliku `urdf`
+* `manipulator_rviz2`, czyli okno rviz'a aby móc obserwować symulację
 
-Relację między nimi przedstawione dzięki rqt_graph wyglądają następująco:
+Relację między nimi przedstawione dzięki `rqt_graph` wyglądają następująco:
 ![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/manipulated_state_launch_graph.jpg)
-Węzeł joint_state_publisher publikuje na temat /joint_states. Tam podaje wartości położenia stawów ruchomych. Relacje węzłów robot_state_publisher i manipulator_rviz2 są identyczne jak w poprzednim przypadku.
+Węzeł `joint_state_publisher` publikuje na temat `/joint_states`. Tam podaje wartości położenia stawów ruchomych. Relacje węzłów `robot_state_publisher` i `manipulator_rviz2` są identyczne jak w poprzednim przypadku.
 
 ## Działanie programu ##
 ![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/dzialanie_zadanie2.gif)
