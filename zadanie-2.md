@@ -30,13 +30,16 @@ W pierwszym podejściu, gdy stawy robota są _zablokowane_, należy wpisać pole
 Uruchomi się program `Rviz2` oraz węzeł `robot_state_publisher`, co spowoduje wyświetlenie na ekranie wizualizatora modelu manipulatora.
 
 
-W drugim podejściu, gdy stawy robota są _odblokowane_, należy wpisać polecenia:\
+W drugim podejściu, gdy stawy robota są _odblokowane_, należy wpisać polecenia:
 1. `ros2 launch zadanie2 manipulator_joint_rviz_launch.py`
-2. `ros2 launch zadanie2 manipulator_joint_state.launch.py`\
+2. `ros2 launch zadanie2 manipulator_joint_state.launch.py`
+
 Uruchomią się w sumie trzy węzły:
 * węzeł `joint_state_publisher`, nadający na temat `joint_states`
 * węzeł `robot_state_publisher`, subskrybujący `joint_states`, publikujący na temat `tf`
+* wizualizator `Rviz2`, subskrybujący `tf` i wyświetlający odczytaną pozycję stawów robota
 
-* wizualizator `Rviz2`
+Powyższą relację można zobaczyć za pomocą narzędzia `rqt_graph`:
+
 
 
