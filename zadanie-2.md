@@ -127,16 +127,19 @@ Plik launch `manipulator_fixed_robot_state.launch.py` uruchamia dwa węzły:
 
 Relację między nimi przedstawione dzięki `rqt_graph` wyglądają następująco:
 ![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/fixed_robot_graph.jpg)
-Jak widać węzeł `robot_state_publisher` subskrybuje `/joint_states` oraz publikuje na temat `/robot_description`. Węzeł rviza subskrybuje temat `/robot_description`, i na podstawie danych z tego tematu tworzy wizualizacje.
+Jak widać węzeł `robot_state_publisher` subskrybuje `/joint_states` oraz publikuje na temat `/robot_description`. Węzeł rviza subskrybuje temat `/robot_description`, i na podstawie danych z tego tematu tworzy wizualizacje. Na temat `/joint_states` nie napływają żadne nowe dane, zatem robot się nie porusza (_nawet gdyby napływały, stawy robota nie zmienią swojej pozycji, ponieważ są one w tym podejściu zablokowane_).
 
 Plik launch `manipulator_robot_state.launch.py` uruchamia trzy węzły:
-* `joint_state_publisher`, który jest tworzony w programie 'joint_state_publisher.py` i jest odpowiedzialny za ruch stawami manipulacyjnymi
-* `robot_state_publisher`, który tworzy wizualizacje robota na podstawie pliku `urdf`
-* `manipulator_rviz2`, czyli okno rviz'a aby móc obserwować symulację
+* `joint_state_publisher`, który jest tworzony w programie `joint_state_publisher.py` i jest odpowiedzialny za ruch stawami manipulacyjnymi - publikuje na temat `/joint_states`,
+* `robot_state_publisher`, który tworzy wizualizacje robota na podstawie pliku `urdf`,
+* `manipulator_rviz2`, czyli okno rviz'a do wizualizacji robota.
 
-Relację między nimi przedstawione dzięki `rqt_graph` wyglądają następująco:
+Relacje między nimi przedstawione dzięki `rqt_graph` wyglądają następująco:
 ![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/manipulated_state_launch_graph.jpg)
 Węzeł `joint_state_publisher` publikuje na temat `/joint_states`. Tam podaje wartości położenia stawów ruchomych. Relacje węzłów `robot_state_publisher` i `manipulator_rviz2` są identyczne jak w poprzednim przypadku.
+
+Dane o ruchu i pozycji manipulatora są nadawane przez `joint_state_publisher` oraz `robot_state_publisher` na temat `tf`, który jest subskrybowany przez węzeł `/transform_listener [...]`. Ten węzeł to wątek programu `rviz`, dzięki któremu w oknie wizualizatora widoczne są zmiany położenia/orientacji stawów. Prezentuje to poniższy obrazek:
+
 
 ## Działanie programu ##
 ![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/dzialanie_zadanie2.gif)
