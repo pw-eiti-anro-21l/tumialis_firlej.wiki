@@ -39,7 +39,106 @@ Uruchomią się w sumie trzy węzły:
 * węzeł `robot_state_publisher`, subskrybujący `joint_states`, publikujący na temat `tf`
 * wizualizator `Rviz2`, subskrybujący `tf` i wyświetlający odczytaną pozycję stawów robota
 
-Powyższą relację można zobaczyć za pomocą narzędzia `rqt_graph`:
+## Schemat struktury manipulatora ##
+Manipulator jest tworzony na podstawie `pliku manipulator.urdf.xacro.xml` lub `manipulator_fixed.urdf.xacro.xml`. Określają one relacje między trzema członami i bazą. Dane do pliku `.urdf.xacro.xml` pobiera z plików `macierzDH.yaml` i 'parametryURDF.yaml'. Plik manipulator.urdf.xacro.xml wygląda następująco:
+
+<?xml version="1.0" ?>
+
+<robot name="manipulator" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <xacro:property name="macierzDH" value="${load_yaml('macierzDH.yaml')}"/>
+    <xacro:property name="params" value="${load_yaml('parametryURDF.yaml')}"/>
 
 
+
+    <link name="baza">
+            <visual>
+                <geometry>
+                    <cylinder length="${params['baza']['length']}" radius="${params['baza']['radius']}"/>
+                </geometry>
+                <origin rpy="0 0 0" xyz="0 0 ${0.5 * params['baza']['length']}"/>
+                <material name="gray">
+                    <color rgba="0.5 0.5 0.5 1"/>
+                </material>
+            </visual>
+    </link>
+
+    <link name="ramie1">
+            <visual>
+                <geometry>
+                    <box size="${params['ramie1']['x']} ${params['ramie1']['y']} ${params['ramie1']['z']}"/>
+                </geometry>
+                <origin rpy="0 0 0" xyz="${0.5 * params['ramie1']['x']} 0 ${0.5 * params['ramie1']['z']}"/>
+                <material name="gray">
+                    <color rgba="0.5 0.5 0.5 1"/>
+                </material>
+            </visual>
+    </link>
+
+    <joint name="baza_do_ramie1" type="fixed">
+        <parent link="baza"/>
+        <child link="ramie1"/>
+        <origin xyz="${macierzDH['ramie1']['a']} ${macierzDH['ramie1']['d'] * sin(macierzDH['ramie1']['alfa']) * (-1)} ${macierzDH['ramie1']['d'] * cos(macierzDH['ramie1']['alfa'])}" rpy="${(macierzDH['ramie1']['alfa'] * pi) / 3.14 } 0 ${(macierzDH['ramie1']['theta'] * pi) / 3.14 }"/>
+    </joint>
+
+    <link name="ramie2">
+            <visual>
+                <geometry>
+                    <box size="${params['ramie2']['x']} ${params['ramie2']['y']} ${params['ramie2']['z']}"/>
+                </geometry>
+                <origin rpy="0 0 0" xyz="${0.5 * params['ramie2']['x']} 0 ${0.5 * params['ramie2']['z']}"/>
+                <material name="gray">
+                    <color rgba="0.5 0.5 0.5 1"/>
+                </material>
+            </visual>
+    </link>
+
+    <joint name="ramie1_do_ramie2" type="fixed">
+        <parent link="ramie1"/>
+        <child link="ramie2"/>
+        <origin xyz="${macierzDH['ramie2']['a']} ${macierzDH['ramie2']['d'] * sin(macierzDH['ramie2']['alfa']) * (-1)} ${macierzDH['ramie2']['d'] * cos(macierzDH['ramie2']['alfa'])}" rpy="${(macierzDH['ramie2']['alfa'] * pi) / 3.14 } 0 ${(macierzDH['ramie2']['theta'] * pi) / 3.14 }"/>
+    </joint>
+
+    <link name="ramie3">
+        <visual>
+            <geometry>
+                    <box size="${params['ramie3']['x']} ${params['ramie3']['y']} ${params['ramie3']['z']}"/>
+                </geometry>
+                <origin rpy="0 0 0" xyz="${0.5 * params['ramie3']['x']} 0 ${-0.5 * params['ramie3']['z']}"/>
+            <material name="gray">
+                <color rgba="0.5 0.5 0.5 1"/>
+            </material>
+        </visual>
+    </link>
+
+    <joint name="ramie2_do_ramie3" type="fixed">
+        <parent link="ramie2"/>
+        <child link="ramie3"/>
+        <origin xyz="${macierzDH['ramie3']['a']} ${macierzDH['ramie3']['d'] * sin(macierzDH['ramie3']['alfa']) * (-1)} ${macierzDH['ramie3']['d'] * cos(macierzDH['ramie3']['alfa'])}" rpy="${(macierzDH['ramie3']['alfa'] * pi) / 3.14 } 0 ${(macierzDH['ramie3']['theta'] * pi) / 3.14 }"/>
+    </joint>
+</robot>
+
+Tworzymy w nim trzy elementy (link baza, link ramie1, link ramie2, link ramie3) oraz połączenia między nimi (joint baza_do_ramie1, joint ramie1_do_ramie2, joint ramie2_do_ramie3). Wymiary elementów są pobierane z pliku 'parametryURDF.yaml'. Relacje miedzy elementami są przeliczane w tym pliku dzięki metodom xacro. Wartości te są przeliczane na podstawie danych z pliku 'macierzDH.yaml' zgodnie z zasadami. Aby zmienić wymiary i relacje między elementami robota, należy zedytować te dwa pliki `.yaml`.
+
+Manipulator, po uruchomieniu plików launch (z wartościami plików `.yaml` takimi jakimi podano w repozytorium) prezentuje się następująco:
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/Manipulator.jpg)
+Jak widać posiada cylindryczną bazę, dwa ramiona obrotowe (które w tej pozycji mają pokrywającą się oś x) oraz jedno ramię przesuwne.
+
+## Schemat struktury systemu ##
+Plik launch `manipulator_fixed_robot_state.launch.py` uruchamiają dwa węzły:
+* robot_state_publisher, który tworzy wizualizacje robota na podstawie pliku urdf
+* manipulator_rviz2, czyli uruchamianie rviz'a aby móc obserwować symulację
+
+Relację między nimi przedstawione dzięki rqt_graph wyglądają następująco:
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/fixed_robot_graph.jpg)
+Jak widać węzeł robot_state_publisher subskrybuje temat /joint_state oraz publikuje na temat /robot_description. Węzeł rviza subskrybuje temat /robot_description, i na podstawie danych z tego tematu tworzy wizualizacje.
+
+Plik launch `manipulator_robot_state.launch.py` uruchamia trzy węzły:
+* joint_state_publisher, który jest tworzony w programie 'joint_state_publisher.py' i jest odpowiedzialny za ruch stawami manipulacyjnymi
+* robot_state_publisher, który tworzy wizualizacje robota na podstawie pliku urdf
+* manipulator_rviz2, czyli uruchamianie rviz'a aby móc obserwować symulację
+
+Relację między nimi przedstawione dzięki rqt_graph wyglądają następująco:
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/manipulated_state_launch_graph.jpg)
+Węzeł joint_state_publisher publikuje na temat /joint_states. Tam podaje wartości położenia stawów ruchomych. Relacje węzłów robot_state_publisher i manipulator_rviz2 są identyczne jak w poprzednim przypadku.
 
