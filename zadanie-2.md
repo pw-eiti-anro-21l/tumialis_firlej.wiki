@@ -138,7 +138,7 @@ Relacje między nimi przedstawione dzięki `rqt_graph` wyglądają następująco
 ![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/manipulated_state_launch_graph.jpg)
 Węzeł `joint_state_publisher` publikuje na temat `/joint_states`. Tam podaje wartości położenia stawów ruchomych. Relacje węzłów `robot_state_publisher` i `manipulator_rviz2` są identyczne jak w poprzednim przypadku.
 
-Dane o ruchu i pozycji manipulatora są nadawane przez `joint_state_publisher` oraz `robot_state_publisher` na temat `tf`, który jest subskrybowany przez węzeł `/transform_listener [...]`. Ten węzeł to wątek programu `rviz`, dzięki któremu w oknie wizualizatora widoczne są zmiany położenia/orientacji stawów. Prezentuje to poniższy obrazek:
+Dane o ruchu i pozycji manipulatora są nadawane przez `joint_state_publisher` oraz `robot_state_publisher` na temat `/tf`, który jest subskrybowany przez węzeł `transform_listener [...]`. Ten węzeł to wątek programu `rviz`, dzięki któremu w oknie wizualizatora widoczne są zmiany położenia/orientacji stawów. Prezentuje to poniższy obrazek:
 ![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zadanie2/rosgraph6.png)
 
 
