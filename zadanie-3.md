@@ -39,5 +39,5 @@ Poniżej gif prezentujący zawartość wiadomości `PoseStamped` publikowanej pr
 
 ![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/Peek%202021-04-24%2019-11.gif)
 
-_Uwaga: frame`y `odom` i `baza` mają identyczne i pokrywające się nawzajem układy współrzędnych, więc można ich używać naprzemiennie jako układ odniesienia_
+_Uwaga: frame'y `odom` i `baza` mają identyczne i pokrywające się nawzajem układy współrzędnych, więc można ich używać naprzemiennie jako układ odniesienia_
 
