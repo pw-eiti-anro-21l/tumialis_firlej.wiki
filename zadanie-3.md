@@ -2,7 +2,7 @@
 
 ### Opis węzłów
 
-Naszym zadaniem było stworzenie dwóch węzłów publikujących pozycję końcówki manipulatora na podstawie danych o położeniu poszczególnych stawów subskrybowanych z tematu `/joint_state_publisher` na temat `joint_states`. Oba węzły pobierają parametry stałe manipulatora z pliku `macierzDH.yaml`. 
+Naszym zadaniem było stworzenie dwóch węzłów publikujących pozycję końcówki manipulatora na podstawie danych o położeniu poszczególnych stawów subskrybowanych z tematu `/joint_state_publisher` na temat `/joint_states`. Oba węzły pobierają parametry stałe manipulatora z pliku `macierzDH.yaml`. 
 
 Pierwszy z nich, `non_kdl_dkin`,  aby obliczyć pozycję końcówki manipulatora, rozwiązuje metodą analityczną prostą kinematykę robota, tworząc macierze MPJ dla każdego stawu, a następnie mnożąc je w celu uzyskania macierzy przekształcenia od bazy robota do ostatniego stawu. Potem odczytuje z niej ostateczne informacje o położeniu i orientacji. Konwertuje dane orientacji do odpowiedniego formatu, najpierw za pomocą funkcji `rot_to_euler(...)`, pobierającej informację z macierzy rotacji do formatu _rpy_, a następnie za pomocą funkcji `euler_to_quaternion(...)`, przekształcającej kąty w postaci _rpy_ do formatu kompatybilnego z typem danych `PoseStamped`. Następnie publikuje rezultat na temat `/pose_stamped_nonkdl` w postaci danych typu `PoseStamped`.
 
