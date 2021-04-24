@@ -35,3 +35,9 @@ Na poniższym gifie widoczne jest działanie obu węzłów. Jak widać, oba węz
 
 ![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/Peek%202021-04-24%2018-14.gif)
 
+Poniżej gif prezentujący zawartość wiadomości `PoseStamped` publikowanej przez węzły `non_kdl_dkin` i `kdl_dkin` w momencie zmiany pozycji końcówki manipulatora. Okno lewe pokazuje dane z tematu `pose_stamped_nonkdl`, okno prawe dane z tematu `pose_stamped_kdl`. Jak widać, dane są niemal identyczne.
+
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/Peek%202021-04-24%2019-11.gif)
+
+_Uwaga: frame`y `odom` i `baza` mają identyczne i pokrywające się nawzajem układy współrzędnych, więc można ich używać naprzemiennie jako układ odniesienia_
+
