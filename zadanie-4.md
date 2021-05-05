@@ -68,7 +68,7 @@ Aby uruchomić działanie naszego węzła i można było obserwować efekty jego
 Gdyby występowały jakieś problemy z tym plikiem launch, można spróbować uruchomić nasz węzeł plikiem `jint_only.launch.py` za pomocą komendy:\
 `ros2 launch zadanie4 jint_only.launch.py`\
 A następnie uruchomić nasz wizualizator za pomocą pliku launch `rviz_launch.py` za pomocą komendy:\
-`ros2 launch zadanie4 rviz_launch.py`\
+`ros2 launch zadanie4 rviz_launch.py`
 
 
 ### Testy i przebiegi
