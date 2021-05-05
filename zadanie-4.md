@@ -1,3 +1,3 @@
-# zadanie 4#
+# zadanie 4 #
 
 ### Opis węzłów
