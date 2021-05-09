@@ -105,6 +105,16 @@ Zmienna `/joint_states/position[2]` dotyczy położenia ramienia 3.
 ![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/linear_obraz.png)
 
 ### _Dla węzła oint_
+Dla węzła `oint` przeprowadzamy analogiczny eksperyment. Tym razem najpierw zmieniamy położenie obiektu z punktu (0,0,0) na punkt (3,2,1) w ciągu 10 sekund, i po chwili z powrotem do punktu (0,0,0) w tym samym czasie. Na poczętek interpolacje przeprowadzamy metodą trapezową. Na poniższej grafice widać przebiegi położenia ramion w czasie.\
+ZDJECIE spline_xyz\
+To samo robimy dla orientacji. Przechodzimy z początkowej orientacji (0,0,0) do orientacji (PI/2;PI/2;PI/2) w ciągu 10 sekund, i po chwili z powrotem do orientacji (0,0,0) w tym samym czasie.\
+ZDJECIE spline_rpy\
+
+Analogiczny test przeprowadzamy dla interpolacji liniowej. Najpierw przeprowadzimy eksperyment dla położenia przechodzimy z (0,0,0) do (3,2,1) w ciągu 10 sekund, i w tym samym czasie z powrotem do (0,0,0).\
+ZDJECIE linear_xyz\
+To samo robimy dla orientacji. Przechodzimy z początkowej orientacji (0,0,0) do orientacji (PI/2;PI/2;PI/2) w ciągu 10 sekund, i po chwili z powrotem do orientacji (0,0,0) w tym samym czasie.\
+ZDJECIE linear_rpy\
+
 
 ### _Wniosek_
 Jak widzimy, jedna i druga metoda jest dokładna. Uzyskany błąd wynosi 0 z dokładnością do 0.05. Przebiegi są inne. Widzimy że interpolacja liniowa ma charakter "ostry", składa się prostej łamanej. Przebieg interpolacji trapezowej ma już charakter łagodny. Nie widzimy tutaj żadnych ostrych załamań. Widzimy to też na naszych gifach. Ruch robota metodą interpolacji liniowej jest "szarpany". Widzimy że rozpoczęcie ruchu jest nagłe a prędkość w czasie ruchu - stała. W przypadku ruchu metodą interpolacji trapezowej widzimy płynne przejście z ruchu do zatrzymania. Ruch nie jest "szarpany" oraz widzimy że prędkość nie jest stała. Widzimy że prędkość zaczyna od zera i powoli rośnie do wartości maksymalnej po czym zaczyna maleć aby osiągnąć wartość zerową.
