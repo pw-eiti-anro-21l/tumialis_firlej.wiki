@@ -10,6 +10,7 @@ W naszej komendzie musimy podać 8 wartości:
 * newroll; newpitch; newyaw - nowa orientacja punktu, które chcemy osiągnąć (w tym zadaniu te wartości będą przyjmowały raczej wartość 0)
 * time - czas w sekundach w jakim chcemy aby nowe położenia wartości zostały osiągnięte
 * interpolation - tutaj należy wpisać jedną z dwóch wartości: "spline" lub "linear". Wpisanie wartości "linear" oznacza że będziemy korzystać z interpolacji liniowej. Wartość "spline" oznacza że korzystamy z interpolacji trapezowej, gdzie prędkości na w chwili początkowej i końcowej są równe 0
+
 Drugi, dzięki któremu możemy kazać naszemu manipulatorowi narysować elipse lub prostkąt o wymiarach `a` na `b`. Serwis wywołujemy komedendą:\
 `ros2 service call /interpolation_figure_params_oint zadanie5_oint_figure_srv/srv/OintControlFigureSrv "{newx: 0.5, newy: 0.5, newz: 0.5, a: 0.2, b: 0.4, time: 5.0, figure: rectangle}"`\
 W naszej komendzie musimy podać 8 wartości:
