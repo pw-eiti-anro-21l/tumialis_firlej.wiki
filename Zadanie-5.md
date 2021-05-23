@@ -38,5 +38,14 @@ Węzeł `ikin` oraz `robot_state_publisher` uruchamiamy za pomocą komendy:\
 
 ### Testy
 
-NAPISAĆ
+Po uruchomieniu naszych węzłów i uruchomieniu serwisu rysującego elipsę otrzymujemy taki przebieg:
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_5/ellipse.gif)
+
+Następnie uruchamiamy serwis dla rysowania prostokąta. Otrzymujemy taki przebieg:
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_5/prostokat.gif)
+
+Na koniec uruchamiamy serwis gdzie nasz manipulator przesuwa się po prostej, metodą linearyzacji trapezowej. Otrzymujemy taki przebieg:
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_5/linia.gif)
+
+Jak widzimy, nasze przebiegi się pokrywają. Ruch końcówki manipulatora jest identyczny do położenia punktu emitowanego przez węzeł `oint`. Oznacza to że nasze odwrotne zadanie kinematyki przebiega w sposób prawidłowy.
 
