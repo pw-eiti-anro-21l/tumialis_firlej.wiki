@@ -89,35 +89,35 @@ A następnie uruchomić nasz wizualizator za pomocą pliku launch `rviz_launch.p
 ### _Dla węzła jint_
 
 Na poniższym gifie widać jak zmienia się położenie ramion. Ich początkowe położenie to 0.0, 0.0, -0.5. Następnie, za pomocą interpolacji trapezowej, zadano im serwis które zmienił jego położenie na 3.0, 2.0, 0.1. Po chwili tą samą metodą wrócono do położenia początkowego.
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/spline_video.gif)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/spline_video.gif)
 Na poniższej grafice widać przebiegi położenia ramion w czasie.\
 Zmienna `/joint_states/position[0]` dotyczy położenia ramienia 1.\
 Zmienna `/joint_states/position[1]` dotyczy położenia ramienia 2.\
 Zmienna `/joint_states/position[2]` dotyczy położenia ramienia 3.
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/spline_obraz.png)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/spline_obraz.png)
 
 Analogiczny test przeprowadzamy dla interpolacji liniowej. Początkowe położenie ramion to 0.0, 0.0, -0.5. Następnie zadano im serwis które zmienił jego położenie na 3.0, 2.0, 0.1. Po chwili tą samą metodą wrócono do położenia początkowego.
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/linear_video.gif)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/linear_video.gif)
 Na poniższej grafice widać przebiegi położenia ramion w czasie.\
 Zmienna `/joint_states/position[0]` dotyczy położenia ramienia 1.\
 Zmienna `/joint_states/position[1]` dotyczy położenia ramienia 2.\
 Zmienna `/joint_states/position[2]` dotyczy położenia ramienia 3.
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/linear_obraz.png)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/linear_obraz.png)
 
 ### _Dla węzła oint_
 Dla węzła `oint` przeprowadzamy analogiczny eksperyment. Tym razem najpierw zmieniamy położenie obiektu z punktu (0,0,0) na punkt (3,2,1) w ciągu 10 sekund, i po chwili z powrotem do punktu (0,0,0) w tym samym czasie. Na poczętek interpolacje przeprowadzamy metodą trapezową. Na poniższej grafice widać przebiegi położenia ramion w czasie.\
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/oint_spline_xyz.png)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/oint_spline_xyz.png)
 To samo robimy dla orientacji. Przechodzimy z początkowej orientacji (0,0,0) do orientacji (PI/2;PI/2;PI/2) w ciągu 10 sekund, i po chwili z powrotem do orientacji (0,0,0) w tym samym czasie.\
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/oint_spline_rpy.png)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/oint_spline_rpy.png)
 Na poniższym gifie widzimy połączone oba wyżej przedstawione przekształcenia.\
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/spline_oint.gif) 
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/spline_oint.gif) 
 
 Analogiczny test przeprowadzamy dla interpolacji liniowej. Najpierw przeprowadzimy eksperyment dla położenia przechodzimy z (0,0,0) do (3,2,1) w ciągu 10 sekund, i w tym samym czasie z powrotem do (0,0,0).\
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/oint_linear_xyz.png)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/oint_linear_xyz.png)
 To samo robimy dla orientacji. Przechodzimy z początkowej orientacji (0,0,0) do orientacji (PI/2;PI/2;PI/2) w ciągu 10 sekund, i po chwili z powrotem do orientacji (0,0,0) w tym samym czasie.\
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/oint_linear_rpy.png)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/oint_linear_rpy.png)
 Na poniższym gifie widzimy połączone oba wyżej przedstawione przekształcenia.\
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/linear_oint.gif)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/linear_oint.gif)
 
 ### _Wniosek_
 Jak widzimy, jedna i druga metoda jest dokładna. Uzyskany błąd wynosi 0 z dokładnością do 0.05. Przebiegi są inne. Widzimy że interpolacja liniowa ma charakter "ostry", składa się prostej łamanej. Przebieg interpolacji trapezowej ma już charakter łagodny. Nie widzimy tutaj żadnych ostrych załamań. Widzimy to też na naszych gifach. Ruch robota metodą interpolacji liniowej jest "szarpany". Widzimy że rozpoczęcie ruchu jest nagłe a prędkość w czasie ruchu - stała. W przypadku ruchu metodą interpolacji trapezowej widzimy płynne przejście z ruchu do zatrzymania. Ruch nie jest "szarpany" oraz widzimy że prędkość nie jest stała. Widzimy że prędkość zaczyna od zera i powoli rośnie do wartości maksymalnej po czym zaczyna maleć aby osiągnąć wartość zerową.
