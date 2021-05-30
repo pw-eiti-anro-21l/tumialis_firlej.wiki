@@ -117,7 +117,7 @@ Manipulator jest tworzony na podstawie `pliku manipulator.urdf.xacro.xml` lub `m
 Tworzymy w nim trzy elementy (link baza, link ramie1, link ramie2, link ramie3) oraz połączenia między nimi (joint baza_do_ramie1, joint ramie1_do_ramie2, joint ramie2_do_ramie3). Wymiary elementów są pobierane z pliku 'parametryURDF.yaml'. Relacje miedzy elementami są przeliczane w tym pliku dzięki metodom xacro. Wartości te są przeliczane na podstawie danych z pliku 'macierzDH.yaml' zgodnie z zasadami. Aby zmienić wymiary i relacje między elementami robota, należy zedytować te dwa pliki `.yaml`.
 
 Manipulator, po uruchomieniu plików launch (z wartościami plików `.yaml` takimi jakimi podano w repozytorium) prezentuje się następująco:
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/Manipulator.jpg)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/Manipulator.jpg)
 Jak widać posiada cylindryczną bazę, dwa ramiona obrotowe (które w tej pozycji mają pokrywającą się oś x) oraz jedno ramię przesuwne.
 
 ## Schemat struktury systemu ##
@@ -126,7 +126,7 @@ Plik launch `manipulator_fixed_robot_state.launch.py` uruchamia dwa węzły:
 * manipulator_rviz2, czyli uruchamianie rviz'a aby móc obserwować symulację
 
 Relację między nimi przedstawione dzięki `rqt_graph` wyglądają następująco:
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/fixed_robot_graph.jpg)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/fixed_robot_graph.jpg)
 Jak widać węzeł `robot_state_publisher` subskrybuje `/joint_states` oraz publikuje na temat `/robot_description`. Węzeł rviza subskrybuje temat `/robot_description`, i na podstawie danych z tego tematu tworzy wizualizacje. Na temat `/joint_states` nie napływają żadne nowe dane, zatem robot się nie porusza (_nawet gdyby napływały, stawy robota nie zmienią swojej pozycji, ponieważ są one w tym podejściu zablokowane_).
 
 Plik launch `manipulator_robot_state.launch.py` uruchamia trzy węzły:
@@ -135,7 +135,7 @@ Plik launch `manipulator_robot_state.launch.py` uruchamia trzy węzły:
 * `manipulator_rviz2`, czyli okno rviz'a do wizualizacji robota.
 
 Relacje między nimi przedstawione dzięki `rqt_graph` wyglądają następująco:
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/manipulated_state_launch_graph.jpg)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/manipulated_state_launch_graph.jpg)
 Węzeł `joint_state_publisher` publikuje na temat `/joint_states`. Tam podaje wartości położenia stawów ruchomych. Relacje węzłów `robot_state_publisher` i `manipulator_rviz2` są identyczne jak w poprzednim przypadku.
 
 Dane o ruchu i pozycji manipulatora są nadawane przez `joint_state_publisher` oraz `robot_state_publisher` na temat `/tf`, który jest subskrybowany przez węzeł `transform_listener [...]`. Ten węzeł to wątek programu `rviz`, dzięki któremu w oknie wizualizatora widoczne są zmiany położenia/orientacji stawów. Prezentuje to poniższy obrazek:
@@ -143,4 +143,4 @@ Dane o ruchu i pozycji manipulatora są nadawane przez `joint_state_publisher` o
 
 
 ## Działanie programu ##
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/dzialanie_zadanie2.gif)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/dzialanie_zadanie2.gif)
