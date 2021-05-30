@@ -29,15 +29,15 @@ Konfiguracja wizualizatora Rviz znajduje się w pliku `manipulator.rviz`. Wraz z
 
 Na poniższym zdjęciu widoczne są dwa układy współrzędnych związane z końcówką manipulatora (typu `PoseStamped`), nachodzące na siebie. Osie grubsze i krótsze to układ wyprodukowany przez węzeł `non_kdl_dkin`. Osie chudsze i dłuższe to układ wyprodukowany przez węzeł `kdl_dkin`.
 
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/Zrzut%20ekranu%20z%202021-04-24%2017-53-43.png)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/Zrzut%20ekranu%20z%202021-04-24%2017-53-43.png)
 
 Na poniższym gifie widoczne jest działanie obu węzłów. Jak widać, oba węzły produkują praktycznie ten sam układ współrzędnych związany z końcówką robota.
 
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/Peek%202021-04-24%2018-14.gif)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/Peek%202021-04-24%2018-14.gif)
 
 Poniżej gif prezentujący zawartość wiadomości `PoseStamped` publikowanej przez węzły `non_kdl_dkin` i `kdl_dkin` w momencie zmiany pozycji końcówki manipulatora. Okno lewe pokazuje dane z tematu `pose_stamped_nonkdl`, okno prawe dane z tematu `pose_stamped_kdl`. Jak widać, dane są niemal identyczne.
 
-![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/Peek%202021-04-24%2019-11.gif)
+![](https://github.com/pw-eiti-anro-21l/tumialis_firlej/blob/main/zdjecia_do_wiki/wiki_1-4/Peek%202021-04-24%2019-11.gif)
 
 _Uwaga: frame'y `odom` i `baza` mają identyczne i pokrywające się nawzajem układy współrzędnych, więc można ich używać naprzemiennie jako układ odniesienia_
 
